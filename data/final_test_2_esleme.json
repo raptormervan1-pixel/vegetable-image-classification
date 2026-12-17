@@ -1,0 +1,123 @@
+{
+ "kaynak": "Mendeley Data, 'A Comprehensive Image Dataset of Vegetables Grown in Bangladesh', surum 2 (10.04.2025), DOI 10.17632/rtx9ngb68j.2, lisans CC BY 4.0. Dakka/Mirpur pazarlarinda telefonla (Poco F3) cekilmis. Yalnizca 'Vegetable_dataset/Actual_dataset' (ham, islenmemis) klasoru kullanilir; yazarlarin 224x224 kucultulmus kopyasi kullanilmaz. Dosyalar Mendeley'in herkese acik dosya adreslerinden indirilir ve Mendeley'in verdigi sha256 ile dogrulanir.",
+ "kural": "Veri setinin kendi sinif adi bizim sinif adimizla ayni ya da dogrudan esanlamlisi olan klasorler alinir. Bizim 'Bean' sinifimiz genel 'fasulye' oldugu icin Flat Bean ve Yardlong bean ikisi de Bean'e eslenir (ayri ayri da raporlanir). Radish Leaves (yalnizca yaprak) ve diger 26 sinif alinmaz. Etiketler degistirilmez. Kural, veri indirilmeden ve hicbir model bu veride calistirilmadan once yazildi.",
+ "esleme": {
+  "Bitter Melon": "Bitter_Gourd",
+  "Bottle Gourd": "Bottle_Gourd",
+  "Broccoli": "Broccoli",
+  "Cabbage": "Cabbage",
+  "Capsicum": "Capsicum",
+  "Carrots": "Carrot",
+  "Cauliflower": "Cauliflower",
+  "Cucumber": "Cucumber",
+  "Eggplant": "Brinjal",
+  "Flat Bean": "Bean",
+  "Yardlong bean": "Bean",
+  "Green Papaya": "Papaya",
+  "Potato": "Potato",
+  "Pumpkin": "Pumpkin",
+  "Radish": "Radish",
+  "Tomato": "Tomato"
+ },
+ "sayilar_meta": {
+  "sinif_basina": {
+   "Bitter_Gourd": 49,
+   "Bottle_Gourd": 40,
+   "Broccoli": 5,
+   "Cabbage": 47,
+   "Capsicum": 7,
+   "Carrot": 26,
+   "Cauliflower": 95,
+   "Cucumber": 28,
+   "Brinjal": 94,
+   "Bean": 175,
+   "Papaya": 25,
+   "Potato": 77,
+   "Pumpkin": 34,
+   "Radish": 88,
+   "Tomato": 76
+  },
+  "toplam": 866,
+  "kaynak_sinif_basina": {
+   "Bitter Melon": 49,
+   "Bottle Gourd": 40,
+   "Broccoli": 5,
+   "Cabbage": 47,
+   "Capsicum": 7,
+   "Carrots": 26,
+   "Cauliflower": 95,
+   "Cucumber": 28,
+   "Eggplant": 94,
+   "Flat Bean": 160,
+   "Yardlong bean": 15,
+   "Green Papaya": 25,
+   "Potato": 77,
+   "Pumpkin": 34,
+   "Radish": 88,
+   "Tomato": 76
+  },
+  "boyut_MB": 3481.8
+ },
+ "roller": {
+  "egitim": "Vegetable Images train (15.000) - DEGISMEZ, sinif eklenmez.",
+  "validation": "Vegetable Images validation (3.000) - epoch/LR secimi ve on eleme (val >= %99,0).",
+  "gelistirme": "Fruits-360 (10 ortak sinif) ve Kaggle final_dis_test (9 ortak sinif, kopyasiz 1.006 goruntu). Kaggle'in final olcumu 2026-12-14'te yapildi ve raporlandi; bundan sonra gelistirme setidir, sonuclari iyimserdir.",
+  "test": "Vegetable Images test (3.000) - yalnizca olcum.",
+  "final_test_2": "Bu veri seti - yalnizca olcum, en sonda BIR KEZ. Egitimde, secimde, erken durdurmada, esik/ayar belirlemede KULLANILMAZ."
+ },
+ "gelistirme_secim_kurali": "Her aday seed 0 ile egitilir. val >= %99,0 olanlar arasinda puan = (Fruits-360 sinif-dengeli dogruluk + Kaggle kopyasiz sinif-dengeli dogruluk) / 2. En yuksek puanli aday E'nin (seed 0) puanini gecerse 3 seed ile egitilir; 3 seed ortalama puani E'nin 3 seed ortalamasini gecerse yeni model olur, gecemezse E kalir.",
+ "onisleme": "Telefon fotograflari oldugu icin EXIF yon etiketi uygulanir (PIL ImageOps.exif_transpose: goruntu insanin gordugu yonde). Sonrasi Bolum 8 ile ayni: RGB, 224x224'e yeniden boyutlandirma, modelin kendi normalizasyonu. TTA yok.",
+ "olcumler": [
+  "Genel dogruluk ve 15 sinif uzerinden sinif-dengeli dogruluk; sinif basina dogruluk (n ile).",
+  "Broccoli (5) ve Capsicum (7) cok az oldugu icin n < 10 siniflar haric sinif-dengeli dogruluk da verilir.",
+  "Kopya kontrolu: egitim setine en yakin goruntu (32x32 RMS <= 5 veya dHash <= 5, Bolum 8 ile ayni kural). Kopya varsa kopyasiz sonuc asil sonuctur.",
+  "Ayni sebzenin birden fazla acidan cekilmis olmasi: goruntuler bagimsiz degildir; gruplanamadigi icin cikarilmaz, raporda belirtilir.",
+  "Brinjal icin Bolum 8'deki HSV mor kurali ile mor/diger ayrimi; Bean icin Flat Bean / Yardlong bean ayrimi.",
+  "Karisiklik matrisi (yalnizca aciklama icin)."
+ ],
+ "modeller": "Yalnizca: eski SebzeCNN (sebze_model.pth), E (final_E_seed0-2.pth) ve gelistirme kuralina gore yeni bir model secilirse onun 3 seed'i. Baska hicbir model bu veride calistirilmaz.",
+ "sonrasi": "Final_test_2 olcumunden sonra hicbir model/ayar degisikligi yapilmaz; yapilirsa yeni, hic bakilmamis bir test seti gerekir. Goruntulere olcumden once yalnizca indirme dogrulamasi, kopya ve EXIF kontrolu icin bakilir.",
+ "zaman": "2026-12-14T06:14:59",
+ "durum": "Veri henuz indirilmedi; hicbir sonuc gorulmedi.",
+ "gelistirme_adaylari": {
+  "zaman": "2026-12-14T06:16:31",
+  "durum": "Adaylar henuz egitilmedi; final_test_2 indiriliyor, hicbir model calistirilmadi.",
+  "taban": "E = ResNet18, govde agirliklari donuk, BatchNorm istatistikleri egitimde guncelleniyor (PyTorch varsayilani). Gelistirme puani seed 0: 60,20; 3 seed ortalama: 60,81 (Fruits-360 ve Kaggle kopyasiz sinif-dengeli ortalamasi).",
+  "adaylar": {
+   "G": "ResNet18 TAM donuk: agirliklar ve BatchNorm istatistikleri dahil govde hic degismez, yalnizca son katman egitilir (Ders 6 s.83 'Freeze these', s.85 'Use linear classifier on final layer').",
+   "H": "ResNet50 TAM donuk + son katman (Ders 6 s.86 'Try another pretrained model'; ResNet Ders 6 s.46-58).",
+   "I": "ResNet50 govde agirliklari donuk, BatchNorm istatistikleri guncellenir (E'nin ResNet50 hali)."
+  },
+  "ortak_ayar": "E ile ayni: 224x224, ImageNet normalizasyonu, temel augmentation (cevirme + hafif kirpma), AdamW lr 1e-3, wd 0.01, cosine, 10 epoch, en iyi epoch validation ile. LR/epoch gelistirme setlerine gore ayarlanmaz.",
+  "not": "G/H/I, E ile 2x2 duzen kurar: mimari (ResNet18/ResNet50) x BatchNorm istatistikleri (guncellenir/donuk)."
+ },
+ "on_kontrol": {
+  "zaman": "2026-12-14T06:20:27",
+  "durum": "Hicbir model bu veride calistirilmadi.",
+  "indirme": "866/866 dosya indirildi, hepsi Mendeley sha256 ile dogrulandi (3,3 GB).",
+  "exif": "866 goruntunun hepsinde EXIF yon etiketi 1 (normal); exif_transpose hicbir goruntuyu dondurmuyor.",
+  "kopya": "Egitim setiyle kopya yok: RMS<=5 0, dHash<=5 0. En kucuk RMS 30,9; en kucuk dHash 6. Kopyasiz sonuc = tum sonuc."
+ },
+ "gelistirme_sonucu": {
+  "zaman": "2026-12-14T06:51:26",
+  "durum": "Final test 2 henuz olculmedi.",
+  "puanlar_seed0": {
+   "E": 60.2,
+   "G": 64.76,
+   "H": 66.58,
+   "I": 53.6
+  },
+  "H_3seed": [
+   66.58,
+   66.65,
+   67.93
+  ],
+  "H_ort": 67.05,
+  "E_ort": 60.81,
+  "karar": "Kurala gore H yeni model. Final test 2'de olculecek modeller: A (eski SebzeCNN), E (3 seed), H (3 seed). Baska model calistirilmaz."
+ },
+ "olcum": {
+  "zaman": "2026-12-14T06:55:23",
+  "durum": "Final test 2 bir kez olculdu (kod Bolum 10). Sonuclar sonuclar.json'da 'final_test_2' altinda. Bundan sonra bu veriye gore hicbir model/ayar degistirilmez."
+ }
+}

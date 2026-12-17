@@ -1,0 +1,19 @@
+# Bu depo "izin listesi" ile çalışır: her şey dışarıda, yalnızca aşağıda !
+# ile işaretlenenler depoya girer. Görüntü verileri (13 GB), önbellekler ve
+# büyük model dosyaları böylece yanlışlıkla yüklenmez.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/sebze_projesi.py
+!/PROJE_RAPORU.md
+!/PROJE_RAPORU.pdf
+!/PROJE_RAPORU.docx
+!/sonuclar.json
+!/*.png
+!/sebze_model.pth
+
+# data klasöründen yalnızca önceden yazılan kural dosyaları
+!/data/
+/data/*
+!/data/*_esleme.json

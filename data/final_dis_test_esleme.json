@@ -1,0 +1,54 @@
+{
+ "kaynak": "https://www.kaggle.com/datasets/kritikseth/fruit-and-vegetable-image-recognition (CC0)",
+ "kural": "Veri setinin kendi sinif adi bizim sinif adimizla ayni ya da dogrudan esanlamlisi olan klasorler alindi: cabbage, capsicum, bell pepper (=Capsicum), carrot, cauliflower, cucumber, eggplant (=Brinjal), potato, raddish (=Radish), tomato. Veri seti bunlari ayri sinif olarak verdigi icin chilli pepper, jalepeno, paprika, sweetpotato ve soy beans alinmadi. train/validation/test bolumlerinin hepsi kullanildi; etiketler degistirilmedi. Kural, model bu veride hic calistirilmadan once yazildi.",
+ "esleme": {
+  "cabbage": "Cabbage",
+  "capsicum": "Capsicum",
+  "bell pepper": "Capsicum",
+  "carrot": "Carrot",
+  "cauliflower": "Cauliflower",
+  "cucumber": "Cucumber",
+  "eggplant": "Brinjal",
+  "potato": "Potato",
+  "raddish": "Radish",
+  "tomato": "Tomato"
+ },
+ "sayilar": {
+  "Capsicum": 218,
+  "Cabbage": 112,
+  "Carrot": 101,
+  "Cauliflower": 99,
+  "Cucumber": 114,
+  "Brinjal": 104,
+  "Potato": 97,
+  "Radish": 100,
+  "Tomato": 112
+ },
+ "on_kayit": {
+  "zaman": "2026-12-14T05:06:29",
+  "durum": "Final dis test sonucu henuz hesaplanmadi/gorulmedi; asagidaki notlar ve ek rapor plani sonuctan ONCE yazildi.",
+  "gozlem": [
+   "Brinjal: egitim setinde patlicanlar yesil/alacali; mor piksel orani >%10 olan goruntu 0/1000. Kaggle'da 37/104 (%35,6; koyu mor/siyah olanlar sayilamadigi icin alt sinir).",
+   "Radish: egitimde gorulen ornekler beyaz uzun turp; Kaggle'da kirmizi yuvarlak turp da var (kirmizi piksel >%10: egitim %10,1 - kirmizi kap/zeminler dahil -, Kaggle %35,0).",
+   "Cabbage: egitimde yesil yuvarlak lahana; Kaggle'da Cin lahanasi, kirmizi lahana, kivircik lahana da var.",
+   "Bing kaynakli gurultu: cizim/karikatur, kizartma, salata gibi goruntuler var; cikarilmadi (gercek dunya kosulu, elle secim oznel olurdu).",
+   "Kaggle'in 36 sinifindan 27'si hic kullanilmadi (elma, muz vb.); yalnizca bizim 15 sinifimizla ayni adli 9 sinif."
+  ],
+  "ana_sonuc": "Degismedi: 9 sinifin tum 1.057 goruntusu, genel ve sinif-dengeli dogruluk.",
+  "ek_rapor": [
+   "Sinif bazinda dogruluk (her sinif ayri).",
+   "Ek sayi: Brinjal haric 8 sinifta sinif-dengeli dogruluk (egitim setinde mor patlican hic yok; 0/1000)."
+  ]
+ },
+ "on_kayit_2": {
+  "zaman": "2026-12-14T05:10:10",
+  "durum": "Final dis test sonucu henuz hesaplanmadi/gorulmedi. Egitim verisi, siniflar ve modeller DEGISTIRILMEYECEK.",
+  "ek_olcumler": [
+   "Goruntu duzeyinde mor patlican ayrimi: Brinjal goruntulerinde mor piksel orani >%10 (HSV: ton 250-330 derece, doygunluk>0.25, parlaklik>0.12; 96 px kucultulmus goruntu) olanlar 'mor', digerleri 'diger'; iki grubun dogrulugu ayri verilir.",
+   "Kopya kontrolu: egitim setine en yakin goruntu mesafesi (32x32 piksel RMS<=5 ve dHash<=5 bit); varsa bunlar cikarilmis haliyle de dogruluk verilir.",
+   "Karisiklik matrisi ve sinif basina yanlis siniflanan ornek goruntuler (yalnizca aciklama icin).",
+   "Degerlendirilen modeller onceden belli: eski SebzeCNN (sebze_model.pth) ve Bolum 7'de kurala gore secilen model (3 seed). Diger adaylar final testte calistirilmaz.",
+   "Final testten sonra hicbir model/ayar degisikligi yapilmaz; yapilirsa yeni, hic bakilmamis bir test seti gerekir."
+  ]
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "zaman": "2026-12-14T07:16:10",
+ "durum": "Test 3 goruntuleri henuz indirilmedi (yalnizca dosya listeleri okundu: Grocery Store'un train/val/test.txt'si ve BanglaVeg zip'inin icindekiler listesi). Yeni adaylar egitilmedi; hicbir model bu verilerde calistirilmadi.",
+ "amac": "Gelistirme turu 3: egitim verisi ve siniflar DEGISMEDEN, yalnizca ders slaytlarindaki yontemlerle daha iyi bir model aramak; karari gelistirme setleriyle vermek ve hic bakilmamis iki yeni setle (final test 3) bir kez olcmek.",
+ "kaynaklar": {
+  "FT3a_grocery": "Grocery Store Dataset (Klasson, Zhang, Kjellstrom, 'A Hierarchical Grocery Store Image Dataset with Visual and Semantic Labels', WACV 2019), github.com/marcusklasson/GroceryStoreDataset, lisans MIT. README: dogal goruntuler marketlerde akilli telefonla cekildi (urun markalari Isvec'e isaret ediyor). Yalnizca 'natural' goruntuler (dataset/train, val, test listeleri) kullanilir; 'iconic' urun goruntuleri kullanilmaz. Uc bolumun hepsi kullanilir, cunku hicbiri bizim egitimimizde yok.",
+  "FT3b_banglaveg": "Mendeley Data, 'Vegetable Image Dataset for Classification Models: A Bangladeshi Perspective', surum 4 (19.02.2025), DOI 10.17632/b9rvg4f2st.4, lisans CC BY 4.0. Aciklama: 4.319 ham goruntu, cep telefonu kamerasi, dogal arka plan, degistirilmemis. Tek dosya Vegetable_Image.zip, 2.075.394.149 bayt, sha256 2bca0d3e00dc4b4b2cdcc8702d3d44ba7a607c84d8b56a0572d2064ae4578bda (indirmeden sonra dogrulanir)."
+ },
+ "kural": "Final test 2 ile ayni: veri setinin kendi sinif adi bizim sinif adimizla ayni ya da dogrudan esanlamlisi olan klasorler alinir. Ayni turun cesitleri (renkli dolmalik biberler, domates cesitleri, patates cesitleri) bizim sinifa eslenir ve ayri ayri da raporlanir. Tatli patates (Sweet-Potato) farkli bir bitki oldugu icin ALINMAZ. Grocery Store'daki Papaya olgun meyve olabilir (bizim egitimdeki papaya yesil); ayni tur oldugu icin Papaya'ya eslenir, papayasiz sonuc da ayrica verilir. Etiketler degistirilmez.",
+ "esleme": {
+  "FT3a_grocery_ince_sinif": {
+   "Aubergine": "Brinjal",
+   "Cabbage": "Cabbage",
+   "Carrots": "Carrot",
+   "Cucumber": "Cucumber",
+   "Green-Bell-Pepper": "Capsicum",
+   "Orange-Bell-Pepper": "Capsicum",
+   "Red-Bell-Pepper": "Capsicum",
+   "Yellow-Bell-Pepper": "Capsicum",
+   "Floury-Potato": "Potato",
+   "Solid-Potato": "Potato",
+   "Beef-Tomato": "Tomato",
+   "Regular-Tomato": "Tomato",
+   "Vine-Tomato": "Tomato",
+   "Papaya": "Papaya"
+  },
+  "FT3b_banglaveg_klasor": {
+   "Bean": "Bean",
+   "Bitter melon": "Bitter_Gourd",
+   "Brinjal": "Brinjal",
+   "Cucumber": "Cucumber",
+   "Potato": "Potato",
+   "Radish": "Radish",
+   "Tomato": "Tomato"
+  },
+  "alinmayanlar": {
+   "FT3a": "Sweet-Potato ve diger tum meyve/sebze/paket siniflari",
+   "FT3b": "Garlic, Green Chili, Ladies finger, Onion, Pointed gourd"
+  }
+ },
+ "sayilar_meta": {
+  "FT3a_ince": {
+   "Papaya": 42,
+   "Aubergine": 48,
+   "Cabbage": 43,
+   "Carrots": 90,
+   "Cucumber": 60,
+   "Green-Bell-Pepper": 51,
+   "Orange-Bell-Pepper": 57,
+   "Red-Bell-Pepper": 72,
+   "Yellow-Bell-Pepper": 57,
+   "Floury-Potato": 39,
+   "Solid-Potato": 55,
+   "Beef-Tomato": 47,
+   "Regular-Tomato": 97,
+   "Vine-Tomato": 91
+  },
+  "FT3a_sinif": {
+   "Papaya": 42,
+   "Brinjal": 48,
+   "Cabbage": 43,
+   "Carrot": 90,
+   "Cucumber": 60,
+   "Capsicum": 237,
+   "Potato": 94,
+   "Tomato": 235
+  },
+  "FT3a_toplam": 849,
+  "FT3b_klasor": {
+   "Bean": 454,
+   "Bitter melon": 306,
+   "Brinjal": 373,
+   "Cucumber": 342,
+   "Potato": 365,
+   "Radish": 310,
+   "Tomato": 329
+  },
+  "FT3b_toplam": 2479
+ },
+ "roller": {
+  "egitim": "Vegetable Images train (15.000) - DEGISMEZ, sinif eklenmez.",
+  "validation": "Vegetable Images validation (3.000) - epoch secimi ve on eleme (val >= %99,0).",
+  "gelistirme": "Fruits-360 (Bolum 6-7), Kaggle final_dis_test kopyasiz (Bolum 8) ve final test 2 Banglades pazar fotograflari (Bolum 10, 866 goruntu, 15 sinif). Final test 2'nin tek olcumu 2026-12-14T06:55'te yapildi ve raporlandi; bundan sonra gelistirme setidir, sonuclari iyimserdir.",
+  "kendi_test": "Vegetable Images test (3.000) - secimde kullanilmaz, yalnizca secilen model icin olculur.",
+  "final_test_3": "FT3a Grocery Store + FT3b BanglaVeg: yalnizca olcum, BIR KEZ."
+ },
+ "gelistirme_puani": "puan = (Fruits-360 sinif-dengeli + Kaggle kopyasiz sinif-dengeli + final test 2 sinif-dengeli) / 3. val >= %99,0 sart.",
+ "adaylar": {
+  "taban_H": "ResNet50, torchvision ImageNet agirliklari (IMAGENET1K_V2), tam donuk (BatchNorm istatistikleri dahil), son katman yeniden. Bolum 9'un secilen modeli; 3 seed'i (final2_H_seed0-2.pth) yeni puanla yeniden olculur.",
+  "J": "ResNet101, torchvision ImageNet agirliklari (IMAGENET1K_V2), H ile ayni sekilde tam donuk. Slayt: D6 s.86 'Try another pretrained model', s.46-58 ResNet.",
+  "K": "ResNet152, torchvision ImageNet agirliklari (IMAGENET1K_V2), tam donuk. Slayt: D6 s.58 '152-layer model for ImageNet', s.86.",
+  "L": "ResNet50 (mimari H ile birebir ayni), agirliklar 940 milyon herkese acik internet goruntusuyle on-egitilmis, sonra ImageNet1K'de ince ayarlanmis (Facebook 'semi-weakly supervised' ResNet-50, dl.fbaipublicfiles.com, lisans CC BY-NC 4.0; egitim amacli kullanim). Tam donuk. Slayt: D6 s.81 'Train on Imagenet (or internet scale data)', s.86 'Try another pretrained model', s.87 'Find a very large dataset that has similar data ... Transfer learn' ve 'Model Zoo'.",
+  "M": "VGG16, torchvision ImageNet agirliklari (IMAGENET1K_V1). Evrisim katmanlari ve iki FC-4096 donuk, son FC (1000 -> 15) yeniden; dropout donuk govdede kapali. Slayt: D6 s.81-83'teki diyagramin kendisi ('Freeze these' / 'Reinitialize this and train'), s.97 'CNN Architectures (VGG, ResNets)'.",
+  "ortak_ayarlar": "H ile ayni: 224 giris, ImageNet normalizasyonu, temel augmentation (yatay cevirme + hafif kirpma), AdamW lr 1e-3, weight decay 0,01, cosine, 10 epoch, en iyi epoch (val_acc, -val_loss). Gelistirme setlerine gore hicbir ayar yapilmaz."
+ },
+ "secim_kurali": "Her aday seed 0 ile egitilir. val >= %99,0 olanlar arasinda en yuksek puanli aday H'nin seed 0 puanini gecerse 3 seed ile egitilir; 3 seed ortalama puani H'nin 3 seed ortalamasini gecerse yeni model olur, gecemezse H kalir.",
+ "degerlendirme_secenekleri": {
+  "sira": "Model secildikten sonra, o modelin 3 seed'i uzerinde sirayla; her biri yalnizca gelistirme puanini artirirsa ve val >= %99,0 ise kullanilir.",
+  "1_topluluk": "3 seed'in softmax olasiliklarinin ortalamasi (model ensemble). Topluluk puani, 3 seed'in tek tek puanlarinin ortalamasindan yuksekse kullanilir. Slayt: D7 s.3 'Evaluation: model ensembles' (yalnizca adi geciyor; ayrintisi slaytlarda yok) ve D6 s.18 (dropout bir topluluk gibi).",
+  "2_cok_olcekli_TTA": "D6 s.74'teki ResNet tarifi: goruntu 5 olcekte {224, 256, 384, 480, 640}, her olcekte 4 kose + merkez 224x224 kirpma + aynalari = 50 gorunum, softmax ortalamasi. Bizim goruntuler 224x224 tutuldugu icin buyuk olcekler yukari orneklemeyle elde edilir. 1. adimin kararinin ustune uygulanir; puani artirirsa kullanilir."
+ },
+ "onisleme_FT3": "Final test 2 ile ayni: EXIF yon etiketi uygulanir (ImageOps.exif_transpose), RGB, 224x224'e yeniden boyutlandirma, modelin kendi normalizasyonu. TTA yalnizca gelistirme kurali secerse ve yalnizca secilen modelde.",
+ "kopya_kontrolu": "Bolum 8 kurali (32x32 RMS <= 5 veya dHash <= 5): FT3 goruntuleri egitim setine, uc gelistirme setine (Fruits-360, Kaggle, final test 2) ve birbirine (FT3a-FT3b) karsi kontrol edilir. Kopya olanlar asil sonuctan cikarilir (kopyasiz = asil sonuc).",
+ "olcumler": [
+  "ASIL: FT3a (8 sinif) ve FT3b (7 sinif) icin ayri ayri kopyasiz sinif-dengeli dogruluk; ozet olarak ikisinin ortalamasi.",
+  "Ikincil: genel dogruluk; sinif basina dogruluk (n ile); FT3a papayasiz sinif-dengeli; Capsicum renge gore (yesil/kirmizi/sari/turuncu), Tomato cesite gore (Beef/Regular/Vine), Potato cesite gore (Floury/Solid).",
+  "Model her zaman 15 sinif arasindan secer; sonuc yalnizca setteki siniflar icin gecerlidir.",
+  "Ayni urunun birden cok kez cekildigi goruntuler birbirinden bagimsiz degildir; bu sinirlilik olarak yazilir."
+ ],
+ "modeller": "Yalnizca: A (eski SebzeCNN, sebze_model.pth), E (final_E_seed0-2), H (final2_H_seed0-2) ve kurala gore yeni bir model secilirse onun 3 seed'i ile gelistirme kurallarinin sectigi son hali (topluluk/TTA). Baska hicbir model bu veride calistirilmaz.",
+ "sonrasi": "Final test 3 olcumunden sonra hicbir model/ayar degisikligi yapilmaz; yapilirsa yeni, hic bakilmamis bir test seti gerekir. Olcumden once goruntulere yalnizca indirme dogrulamasi, EXIF ve kopya kontrolu icin bakilir.",
+ "indirme": {
+  "zaman": "2026-12-14T07:56:32",
+  "durum": "Hicbir model bu veride calistirilmadi; goruntulere bakilmadi.",
+  "FT3a": "GitHub master arsivi (123,5 MB) indirildi, sha256 13e7c675ce247c1769d873a622420c5405ac7da8b71510adbd994460f474fd84 (yayinlanmis bir ozet yok; kayit icin). Eslemedeki 14 ince siniftan 849 goruntu cikarildi (beklenen 849).",
+  "FT3b": "Vegetable_Image.zip (2.075.394.149 bayt) baglanti kopmalari nedeniyle kaldigi yerden devam ettirilerek indirildi; sha256 Mendeley'deki degerle AYNI (2bca0d3e...). 7 klasorden 2.479 goruntu cikarildi (beklenen 2.479).",
+  "sonraki": "Modelsiz on kontrol (EXIF, kopya) Bolum 11 egitimi bittikten sonra calistirilacak (bellek). Final test 3 olcumu ancak Bolum 11'in karari bu dosyaya yazildiktan sonra."
+ },
+ "on_kontrol": {
+  "zaman": "2026-12-14T21:44:27",
+  "durum": "Hicbir model bu veride calistirilmadi (kod Bolum 12a, modelsiz).",
+  "grocery": {
+   "n": 849,
+   "sinif_n": {
+    "Brinjal": 48,
+    "Cabbage": 43,
+    "Capsicum": 237,
+    "Carrot": 90,
+    "Cucumber": 60,
+    "Papaya": 42,
+    "Potato": 94,
+    "Tomato": 235
+   },
+   "kopya": 0,
+   "kopya_kaynak": {
+    "egitim": 0,
+    "fruits360": 0,
+    "kaggle": 0,
+    "final_test_2": 0,
+    "diger_ft3": 0
+   },
+   "en_kucuk_rms": {
+    "egitim": 37.36,
+    "fruits360": 67.56,
+    "kaggle": 43.28,
+    "final_test_2": 44.01,
+    "diger_ft3": 54.5
+   },
+   "en_kucuk_dhash": {
+    "egitim": 9,
+    "fruits360": 9,
+    "kaggle": 10,
+    "final_test_2": 11,
+    "diger_ft3": 7
+   },
+   "exif_yon": {
+    "1": 849
+   }
+  },
+  "banglaveg": {
+   "n": 2479,
+   "sinif_n": {
+    "Bean": 454,
+    "Bitter_Gourd": 306,
+    "Brinjal": 373,
+    "Cucumber": 342,
+    "Potato": 365,
+    "Radish": 310,
+    "Tomato": 329
+   },
+   "kopya": 99,
+   "kopya_kaynak": {
+    "egitim": 58,
+    "fruits360": 47,
+    "kaggle": 6,
+    "final_test_2": 0,
+    "diger_ft3": 0
+   },
+   "en_kucuk_rms": {
+    "egitim": 17.01,
+    "fruits360": 48.77,
+    "kaggle": 33.48,
+    "final_test_2": 37.76,
+    "diger_ft3": 54.5
+   },
+   "en_kucuk_dhash": {
+    "egitim": 2,
+    "fruits360": 3,
+    "kaggle": 4,
+    "final_test_2": 8,
+    "diger_ft3": 7
+   },
+   "exif_yon": {
+    "1": 2479
+   }
+  }
+ },
+ "gelistirme_sonucu": {
+  "zaman": "2026-12-14T23:06:36",
+  "durum": "Final test 3 henuz olculmedi.",
+  "puanlar_seed0": {
+   "H": 72.98,
+   "J": 69.82,
+   "K": 70.57,
+   "L": 73.76,
+   "M": 67.43
+  },
+  "val_seed0": {
+   "J": 99.9,
+   "K": 99.7,
+   "L": 99.97,
+   "M": 99.87
+  },
+  "H_3seed": [
+   72.98,
+   72.91,
+   73.86
+  ],
+  "H_ort": 73.25,
+  "L_3seed": [
+   73.76,
+   73.04,
+   72.59
+  ],
+  "L_ort": 73.13,
+  "karar": "Kurala gore model: H.",
+  "topluluk": {
+   "puan": 73.28,
+   "tek_seed_ort": 73.25,
+   "val": 99.67,
+   "kullan": true
+  },
+  "tta": {
+   "puan": 72.17,
+   "taban": 73.28,
+   "val": 99.8,
+   "kullan": false
+  },
+  "son_hal": {
+   "model": "H",
+   "topluluk": true,
+   "tta": false,
+   "dosyalar": [
+    "data\\final2_H_seed0.pth",
+    "data\\final2_H_seed1.pth",
+    "data\\final2_H_seed2.pth"
+   ]
+  },
+  "olculecek": "A, E (3 seed), H (3 seed) ve son hal."
+ },
+ "olcum": {
+  "zaman": "2026-12-14T23:08:09",
+  "durum": "Final test 3 bir kez olculdu (kod Bolum 12). Sonuclar sonuclar.json'da 'final_test_3' altinda. Bundan sonra bu veriye gore hicbir model/ayar degistirilmez."
+ }
+}
